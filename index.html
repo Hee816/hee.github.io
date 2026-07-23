@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hee">
+    <title>Hee</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Hee 홈">Hee</a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="#games">Games</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="content-card hero-card" id="home" tabindex="-1">
+        <h1>Hee</h1>
+        <a class="primary-action" href="#games">Games 보기</a>
+      </section>
+
+      <section class="content-card games-card" id="games" tabindex="-1" aria-labelledby="games-title">
+        <p class="section-label">PLAY</p>
+        <h2 id="games-title">Games</h2>
+        <div class="game-placeholder" role="status">
+          <span aria-hidden="true">●</span>
+          <p>지렁이 게임을 준비하고 있습니다.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
