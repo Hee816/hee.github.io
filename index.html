@@ -4,33 +4,100 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Hee">
+    <meta name="theme-color" content="#2459a9">
     <title>Hee</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#home" aria-label="Hee 홈">Hee</a>
         <nav class="site-nav" aria-label="주요 메뉴">
           <a href="#home" aria-current="page">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
           <a href="#games">Games</a>
         </nav>
       </div>
     </header>
 
-    <main class="page-shell">
+    <main class="page-shell" id="main-content">
       <section class="content-card hero-card" id="home" tabindex="-1">
+        <p class="section-label">WELCOME</p>
         <h1>Hee</h1>
-        <a class="primary-action" href="#games">Games 보기</a>
+        <a class="primary-action" href="#games">Games 시작하기</a>
+      </section>
+
+      <section class="content-card info-card" id="about" tabindex="-1" aria-labelledby="about-title">
+        <p class="section-label">PROFILE</p>
+        <h2 id="about-title">About</h2>
+        <div class="pending-card">
+          <strong>[사람 확인 필요]</strong>
+          <p>소개 자료가 제공되지 않았습니다.</p>
+        </div>
+      </section>
+
+      <section class="content-card info-card" id="projects" tabindex="-1" aria-labelledby="projects-title">
+        <p class="section-label">WORK</p>
+        <h2 id="projects-title">Projects</h2>
+        <div class="pending-card">
+          <strong>[사람 확인 필요]</strong>
+          <p>확인 가능한 프로젝트·경력·연구 자료가 제공되지 않았습니다.</p>
+        </div>
+      </section>
+
+      <section class="content-card info-card" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <p class="section-label">CONNECT</p>
+        <h2 id="contact-title">Contact</h2>
+        <div class="pending-card">
+          <strong>[사람 확인 필요]</strong>
+          <p>공개 가능한 연락처가 제공되지 않았습니다.</p>
+        </div>
       </section>
 
       <section class="content-card games-card" id="games" tabindex="-1" aria-labelledby="games-title">
-        <p class="section-label">PLAY</p>
-        <h2 id="games-title">Games</h2>
-        <div class="game-placeholder" role="status">
-          <span aria-hidden="true">●</span>
-          <p>지렁이 게임을 준비하고 있습니다.</p>
+        <div class="games-heading">
+          <div>
+            <p class="section-label">PLAY</p>
+            <h2 id="games-title">Snake Arena</h2>
+          </div>
+          <p class="games-note">음식을 먹고, 움직이는 적과 폭발 범위를 피하세요.</p>
+        </div>
+
+        <div class="game-layout">
+          <div class="game-stage">
+            <div class="game-hud" aria-label="게임 정보">
+              <span>점수 <strong id="score">0</strong></span>
+              <span>최고 <strong id="best-score">0</strong></span>
+              <span id="game-status" role="status" aria-live="polite">시작 전</span>
+            </div>
+            <canvas id="game-board" width="480" height="480" aria-label="지렁이 게임 보드"></canvas>
+          </div>
+
+          <aside class="game-panel" aria-label="게임 조작">
+            <div class="game-actions">
+              <button class="button button-primary" id="start-game" type="button">시작</button>
+              <button class="button" id="pause-game" type="button">일시정지</button>
+              <button class="button" id="restart-game" type="button">재시작</button>
+            </div>
+
+            <div class="mobile-controls" aria-label="모바일 방향 조작">
+              <button class="direction-button direction-up" type="button" data-direction="up" aria-label="위로 이동">↑</button>
+              <button class="direction-button direction-left" type="button" data-direction="left" aria-label="왼쪽으로 이동">←</button>
+              <button class="direction-button direction-down" type="button" data-direction="down" aria-label="아래로 이동">↓</button>
+              <button class="direction-button direction-right" type="button" data-direction="right" aria-label="오른쪽으로 이동">→</button>
+            </div>
+
+            <div class="instructions">
+              <h3>조작 방법</h3>
+              <p>방향키 또는 WASD, 모바일에서는 방향 버튼을 사용하세요.</p>
+              <p>적은 폭발 1초 전부터 노란색으로 경고합니다.</p>
+            </div>
+          </aside>
         </div>
       </section>
     </main>
